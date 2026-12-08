@@ -5,9 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>FAMS Lab | Flexible AI-enabled Mechatronic Systems</title>
   <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <link href="site.css" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
 </head>
-<body class="bg-white text-gray-800 font-sans">
+<body class="home-page bg-white text-gray-800 font-sans">
 
   <!-- Navigation -->
   <header class="bg-blue-900 text-white shadow">
@@ -19,14 +20,15 @@
       
 
       <!-- Dropdown Toggle -->
-      <div class="relative" x-data="{ open: false }" @mouseenter="open = true" @mouseleave="open = false">
-        <button class="hover:underline focus:outline-none">
+      <div class="relative" x-data="{ open: false }" @click.outside="open = false" @keydown.escape="if (open) { open = false; $refs.toggle.focus() }">
+        <button type="button" x-ref="toggle" @click="open = !open" :aria-expanded="open" aria-controls="project-menu">
           Projects
         </button>
 
         <!-- Dropdown Menu -->
-        <div 
-          x-show="open" 
+        <div hidden x-init="$el.hidden = false"
+          id="project-menu"
+          x-show="open"
           x-transition 
           class="absolute right-0 mt-2 w-48 bg-white text-gray-800 rounded-md shadow-lg z-50"
         >
@@ -41,14 +43,15 @@
       </div>
 
       <!-- Dropdown Toggle -->
-      <div class="relative" x-data="{ open: false }" @mouseenter="open = true" @mouseleave="open = false">
-        <button class="hover:underline focus:outline-none">
+      <div class="relative" x-data="{ open: false }" @click.outside="open = false" @keydown.escape="if (open) { open = false; $refs.toggle.focus() }">
+        <button type="button" x-ref="toggle" @click="open = !open" :aria-expanded="open" aria-controls="other-menu">
           Other Sections
         </button>
 
         <!-- Dropdown Menu -->
-        <div 
-          x-show="open" 
+        <div hidden x-init="$el.hidden = false"
+          id="other-menu"
+          x-show="open"
           x-transition 
           class="absolute right-0 mt-2 w-48 bg-white text-gray-800 rounded-md shadow-lg z-50"
         >
@@ -60,6 +63,7 @@
         </div>
       </div>
 
+      <a href="team.html" class="hover:underline">Team</a>
       <a href="#news" class="hover:underline">News</a>
       <a href="#contact" class="hover:underline">Join Us</a>
     </nav>
@@ -67,12 +71,22 @@
 </header>
 
   <!-- Hero Section -->
-  <section class="bg-gray-100 py-16 text-center">
+  <main>
+  <section class="home-hero">
+    <div class="hero-layout">
+      <div class="hero-copy">
     <h2 class="text-4xl font-extrabold mb-4">Welcome to FAMS Lab</h2>
     <p class="max-w-2xl mx-auto text-lg text-gray-700">
       <b>Flexible AI-enabled Mechatronic Systems Lab </b> is where engineering meets intelligence.
       Explore innovations in <i>mechatronics</i> and <i>generative AI</i>.
     </p>
+        <div class="hero-actions">
+          <a href="#projects">Projects</a>
+          <a href="#contact">Join Us</a>
+        </div>
+      </div>
+      <img src="media/agentic_manufacturing/robotic_arm.jpeg" alt="Robotic arm from the lab’s manufacturing project" fetchpriority="high">
+    </div>
   </section>
 
   <!-- About Section -->
@@ -86,6 +100,58 @@
       <li><strong>Mechatronics:</strong> Robotics, sensors, control systems, automation</li>
       <li><strong>Generative AI:</strong> Neural networks, LLMs, ML, NLP and more</li>
     </ul>
+  </section>
+
+  <section class="home-projects" id="projects" aria-labelledby="projects-heading">
+    <div class="projects-layout">
+      <h3 id="projects-heading">Projects</h3>
+      <div class="project-grid">
+        <a href="agentic_manufacturing.html">
+          <img src="media/agentic_manufacturing/team.jpeg" alt="" loading="lazy">
+          <span>Multi AI Agent Agentic-Manufacturing Project</span>
+        </a>
+        <a href="soft_robotics.html">
+          <img src="media/soft_robotics/soft_hydraulic_img_1.jpg" alt="" loading="lazy">
+          <span>Soft Hydraulic Robotics</span>
+        </a>
+        <a href="artificial_muscles.html">
+          <img src="media/artificial_muscle/artificial muscle 1.jpg" alt="" loading="lazy">
+          <span>Artificial Muscles</span>
+        </a>
+        <a href="continuum.html">
+          <img class="project-diagram" src="media/continuum/3 DoF Continuum Robot.png" alt="" loading="lazy">
+          <span>Continuum Robotics</span>
+        </a>
+        <a href="sensor_development.html">
+          <img class="project-diagram" src="media/sensor development/pressure sensor.png" alt="" loading="lazy">
+          <span>Sensor Development</span>
+        </a>
+        <a href="imu.html">
+          <img src="media/imu applications/Trial test in 1 ratio 1 lung model.jpg" alt="" loading="lazy">
+          <span>IMU Applications</span>
+        </a>
+        <a href="comp_vision.html">
+          <img src="media/comp_vision/HongsenAndXiong.jpeg" alt="" loading="lazy">
+          <span>Computer Vision</span>
+        </a>
+        <a href="ml.html">
+          <img class="project-diagram" src="media/ml/ml.png" alt="" loading="lazy">
+          <span>ML and GenAI</span>
+        </a>
+        <a href="ai_for_legal.html">
+          <img class="project-diagram" src="media/ai_for_legal/Key-AI-issues.jpeg" alt="" loading="lazy">
+          <span>Highschool Project</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="home-team" id="team" aria-labelledby="team-heading">
+    <div class="projects-layout">
+      <h3 id="team-heading">Team</h3>
+      <p>Meet the faculty, engineers, and student researchers working with FAMS Lab.</p>
+      <a href="team.html">Meet the team</a>
+    </div>
   </section>
 
   <!-- News Section -->
@@ -175,7 +241,7 @@
         <p class="text-gray-700">For Educational purposes</p>
       </div>
       -->
-    
+    </div>
   </section>
 
   
@@ -187,6 +253,7 @@
     <a href="mailto:rui.li@nyu.edu" class="bg-white text-blue-900 font-bold py-2 px-6 rounded hover:bg-gray-100 transition">Contact Us</a>
   </section>
 
+  </main>
   <footer class="text-center py-6 text-gray-500 text-sm">
     &copy; FAMS Lab. All rights reserved.
   </footer>
